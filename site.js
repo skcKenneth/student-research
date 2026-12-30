@@ -59,7 +59,15 @@ if(one('form')){
 if(one('#zoom')){
  const d=one('dialog')
  one('#zoom').onclick=()=>{d.showModal();d.requestFullscreen?.().catch(()=>{})}
- one('#scale').onclick=()=>d.classList.toggle('large')
+ const scale=one('#scale')
+ function zoom(bigger){
+  d.classList.toggle('large',bigger)
+  scale.setAttribute('aria-pressed',String(bigger))
+  const viewport=d.querySelector('div')
+  viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2
+  viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2
+ }
+ scale.onclick=()=>zoom(!d.classList.contains('large'))
  one('#close').onclick=()=>d.close()
- d.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen();one('#zoom').focus()}
+ d.onclose=()=>{zoom(false);if(document.fullscreenElement===d)document.exitFullscreen();one('#zoom').focus()}
 }
